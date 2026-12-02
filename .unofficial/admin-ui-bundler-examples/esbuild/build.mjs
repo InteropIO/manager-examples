@@ -12,8 +12,10 @@ await mkdir(outDir, { recursive: true });
 await build({
   entryPoints: [resolve(__dirname, 'src/index.tsx')],
   bundle: true,
-  outfile: resolve(outDir, 'index.js'),
+  outdir: outDir,
   format: 'esm',
+  // Keeps the Admin UI's lazily loaded chunks (such as the code editor) out of the initial bundle.
+  splitting: true,
   platform: 'browser',
   target: ['es2020'],
   jsx: 'automatic',
