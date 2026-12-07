@@ -3,8 +3,8 @@ kind: ConfigMap
 metadata:
   name: server-config
 data:
-  SERVER_NAME: 'ioManager'
-  SERVER_PORT: '4356'
+  API_NAME: 'ioManager'
+  API_PORT: '4356'
   API_STORE_TYPE: mongo
   API_STORE_MONGO: 'mongodb://admin:uUa4nPAxLfWw@server-db-svc:27017/manager?authSource=admin'
   API_AUTH_METHOD_BASIC_USERS: '["admin:admin"]'

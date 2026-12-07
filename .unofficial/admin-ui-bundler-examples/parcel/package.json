@@ -5,7 +5,7 @@
   "source": "index.html",
   "scripts": {
     "start": "parcel serve index.html --port 3000",
-    "build": "parcel build index.html",
+    "build": "parcel build index.html --no-scope-hoist",
     "postinstall": "node ./scripts/patch-zod-side-effects.mjs"
   },
   "dependencies": {
@@ -14,10 +14,13 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@types/react": "^18.3.28",
+    "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "parcel": "^2.16.4",
     "process": "^0.11.10",
     "typescript": "^5.9.3"
+  },
+  "@parcel/resolver-default": {
+    "packageExports": true
   }
 }
