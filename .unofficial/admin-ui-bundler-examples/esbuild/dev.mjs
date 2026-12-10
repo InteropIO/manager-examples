@@ -17,6 +17,8 @@ const ctx = await context({
   bundle: true,
   outdir: outDir,
   format: 'esm',
+  // Keeps the Admin UI's lazily loaded chunks (such as the code editor) out of the initial bundle.
+  splitting: true,
   platform: 'browser',
   target: ['es2020'],
   jsx: 'automatic',

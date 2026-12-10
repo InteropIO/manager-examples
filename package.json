@@ -24,14 +24,11 @@
     "zx": "^8.8.5"
   },
   "devDependencies": {
-    "prettier": "^3.9.6"
+    "prettier": "^3.10.2"
   },
   "overrides": {
     "@interopio/manager-admin-ui": {
       "@interopio/manager-api": "latest"
     }
-  },
-  "@parcel/resolver-default": {
-    "packageExports": true
   }
 }

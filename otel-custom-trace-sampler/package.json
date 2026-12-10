@@ -9,8 +9,8 @@
     "start": "npm run build && node ./dist/index.js"
   },
   "dependencies": {
-    "@interopio/manager": "^4.0.1",
-    "@opentelemetry/sdk-trace-node": "^2.10.0"
+    "@interopio/manager": "^4.1.0",
+    "@opentelemetry/sdk-trace-node": "^2.12.1"
   },
   "devDependencies": {
     "typescript": "^5.9.3"

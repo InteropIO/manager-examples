@@ -8,11 +8,11 @@
     "build": "tsc && vite build"
   },
   "dependencies": {
-    "@interopio/desktop": "^6.21.0",
+    "@interopio/desktop": "^6.24.0",
     "@okta/okta-auth-js": "^8.0.1"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
-    "vite": "^8.1.5"
+    "vite": "^8.4.1"
   }
 }

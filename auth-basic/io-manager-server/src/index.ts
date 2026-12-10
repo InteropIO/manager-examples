@@ -22,6 +22,12 @@ const config: Config = {
     // The user will have admin privileges and will be able to use the Admin UI
     predefinedUsers: ['admin:admin'],
   },
+  // The Admin UI keeps its session in a cookie, so the browser sends credentials with every
+  // request. That requires CORS to name the Admin UI origin instead of allowing any origin.
+  cors: {
+    credentials: true,
+    origin: 'http://localhost:3000',
+  },
 };
 
 start(config);

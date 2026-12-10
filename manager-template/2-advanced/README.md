@@ -60,7 +60,7 @@ By default the server is configured with none authentication, which means it tru
 
 To change the list you need to modify the file `services/server/src/index.ts` and change the value of the `auth_exclusive_users` var.
 
-If you want to switch to another authentication check the [Authentication](<[#authentication](https://docs.interop.io/manager/authentication/overview/index.html)>) section in our docs.
+If you want to switch to another authentication check the [Authentication](https://docs.interop.io/manager/authentication/overview/index.html) section in our docs.
 
 # 🚀 Getting Started
 

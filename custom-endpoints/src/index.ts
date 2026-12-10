@@ -37,8 +37,9 @@ void (async () => {
   // Start io.Manager on port 4357
   const server = await start(config);
 
-  const { getLogger } = await import('log4js');
-  const proxyLogger = getLogger('proxy-logger');
+  // log4js is a CommonJS package, so a dynamic import exposes its API on `default`.
+  const { default: log4js } = await import('log4js');
+  const proxyLogger = log4js.getLogger('proxy-logger');
 
   const { createProxyMiddleware } = await import('http-proxy-middleware');
 

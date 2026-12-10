@@ -27,12 +27,12 @@ const config: Config = {
     },
     logs: {
       enabled: true,
-      customProcessor: new SimpleLogRecordProcessor(
-        new OTLPLogExporter({
+      customProcessor: new SimpleLogRecordProcessor({
+        exporter: new OTLPLogExporter({
           url: 'http://localhost:4318/v1/logs',
           concurrencyLimit: 10 ** 10,
-        })
-      ),
+        }),
+      }),
     },
   },
 };
