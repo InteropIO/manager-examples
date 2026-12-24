@@ -30,6 +30,18 @@ export const EnvironmentVariables = {
     return parser.parseRequiredString('API_LICENSE_KEY');
   },
 
+  // The machine that runs the databases, when it is not this one. The example
+  // sources name `localhost`; the scripts put this host into the built server.
+  get EXAMPLES_DATABASE_HOST() {
+    return parser.parseOptionalString('EXAMPLES_DATABASE_HOST');
+  },
+
+  // A database name to use instead of the examples' `io_manager`, so that
+  // several people or sessions can share one database machine.
+  get EXAMPLES_DATABASE_NAME() {
+    return parser.parseOptionalString('EXAMPLES_DATABASE_NAME');
+  },
+
   get IO_MANAGER_DIR() {
     return parser.parseRequiredString(
       'IO_MANAGER_DIR',

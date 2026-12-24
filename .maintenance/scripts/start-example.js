@@ -24,10 +24,11 @@ const STORE_PORTS = {
   mssql: 1433,
 };
 
-const DB_HOST = 'localhost';
 const DB_READY_TIMEOUT_MS = 120000;
 
 await init();
+
+const DB_HOST = EnvironmentVariables.EXAMPLES_DATABASE_HOST ?? 'localhost';
 
 program
   .name('start-example')
@@ -230,7 +231,7 @@ async function announceWhenReady(urls) {
 
   while (Date.now() < deadline && !shuttingDown) {
     const open = await Promise.all(
-      ports.map((port) => isPortOpen(DB_HOST, port))
+      ports.map((port) => isPortOpen('localhost', port))
     );
 
     if (open.every(Boolean)) {
@@ -254,6 +255,12 @@ async function ensureDatabase() {
     console.log(`Database already reachable at ${DB_HOST}:${dbPort}.`);
 
     return;
+  }
+
+  if (EnvironmentVariables.EXAMPLES_DATABASE_HOST) {
+    throw new Error(
+      `Database not reachable at ${DB_HOST}:${dbPort}, the host in EXAMPLES_DATABASE_HOST. Start it there.`
+    );
   }
 
   const managerDir = EnvironmentVariables.IO_MANAGER_DIR;
