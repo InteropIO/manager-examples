@@ -33,7 +33,11 @@ export const EnvironmentVariables = {
   // The machine that runs the databases, when it is not this one. The example
   // sources name `localhost`; the scripts put this host into the built server.
   get EXAMPLES_DATABASE_HOST() {
-    return parser.parseOptionalString('EXAMPLES_DATABASE_HOST');
+    const host = parser.parseOptionalString('EXAMPLES_DATABASE_HOST');
+
+    return /^(localhost|127\.0\.0\.1|\[?::1\]?)$/i.test(host ?? '')
+      ? undefined
+      : host;
   },
 
   // A database name to use instead of the examples' `io_manager`, so that
