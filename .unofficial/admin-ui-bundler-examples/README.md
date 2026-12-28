@@ -23,6 +23,6 @@ The Admin UI renders on `http://localhost:3000/admin` (the default `baseName` is
 
 ### io.Manager server
 
-These examples only bundle the Admin UI. You need an io.Manager server running at `http://localhost:4356/api` for the Admin UI to talk to. The simplest way to get one is to run one of the sibling examples in this repository (for example, [auth-none](../auth-none)).
+These examples only bundle the Admin UI. You need an io.Manager server running at `http://localhost:4356/api` for the Admin UI to talk to. The simplest way to get one is to run one of the sibling examples in this repository (for example, [auth-none](../../auth-none)).
 
 If your server is reachable at a different URL, change the `apiURL` prop in `src/index.tsx`.

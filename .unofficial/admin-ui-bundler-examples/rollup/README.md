@@ -14,7 +14,7 @@ It is a bundler-only example - there is no io.Manager server in this folder. You
 ## Prerequisites
 
 - Node.js 20+
-- A running io.Manager server reachable at `http://localhost:4356/api`. See the sibling [auth-none](../../auth-none) example for the easiest way to get one.
+- A running io.Manager server reachable at `http://localhost:4356/api`. See the sibling [auth-none](../../../auth-none) example for the easiest way to get one.
 
 # How to run
 
